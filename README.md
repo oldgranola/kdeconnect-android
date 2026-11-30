@@ -6,6 +6,8 @@
 > **Remote input** screen. Everything else is the same as upstream KDE Connect.
 > See [Extra Remote input buttons](#extra-remote-input-buttons-this-fork) below for
 > what the buttons do and the PC setup that zoom and lens need.
+>
+> **Download the APK:** [latest release](https://github.com/oldgranola/kdeconnect-android/releases/latest)
 
 KDE Connect is a multi-platform app that allows your devices to communicate (eg: your phone and your computer).
 
@@ -127,8 +129,14 @@ Difference from Linux: on Windows the Lens button only closes the lens; **Z+** o
 
 ### Installing this fork on your phone
 
-This fork is not on the Play Store or F-Droid; you build it yourself. With the Android SDK
-installed, run this in the project folder:
+This fork is not on the Play Store or F-Droid.
+
+**Easiest:** on your phone, open the
+[latest release](https://github.com/oldgranola/kdeconnect-android/releases/latest),
+download the `.apk` file and open it to install. Allow installing from that source if
+Android asks.
+
+**Or build it yourself.** With the Android SDK installed, run this in the project folder:
 
 ```bash
 ./gradlew assembleDebug
