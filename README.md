@@ -80,7 +80,50 @@ Tested on Linux Mint 22 with Cinnamon 6.
   Meta+Minus). In *System Settings > Shortcuts > KWin*, set the Zoom In and Zoom Out
   shortcuts to Alt+Meta+Equals and Alt+Meta+Minus. Plasma has no simple on/off toggle,
   so the Lens toggle button may do nothing there. Not tested.
-- **Windows and macOS:** not tested.
+- **macOS:** not tested.
+
+### PC setup on Windows 11
+
+Tested on Windows 11 with the KDE Connect desktop app. Windows' Magnifier uses different
+keys from the ones the phone sends, so a free Microsoft tool translates them, and a small
+script makes the lens follow the phone's pointer.
+
+1. **Set Magnifier to lens view.** Open *Settings > Accessibility > Magnifier* and under
+   **View** choose **Lens**. Test it on the PC keyboard: **Win+Equals** opens the lens and
+   **Win+Esc** closes it.
+
+2. **Install Microsoft PowerToys** (free, from the Microsoft Store). Open it, select
+   **Keyboard Manager**, and make sure it is turned on.
+
+3. **Remap three shortcuts.** In Keyboard Manager choose **Remap a shortcut** and add:
+
+   | Shortcut (sent by the phone) | Maps to | Phone button |
+   |---|---|---|
+   | Alt+Win+Equals | Win+Equals | Z+ (opens the lens and zooms in) |
+   | Alt+Win+Minus | Win+Minus | Z- (zooms out) |
+   | Alt+Win+8 | Win+Esc | Lens (closes the lens) |
+
+   Leave "Target app" empty and click **OK**. Without the third remap, Alt+Win+8 opens
+   the menu of the 8th app pinned to your taskbar.
+
+4. **Make the lens follow the phone's pointer.** KDE Connect for Windows places the pointer
+   directly (with `SetCursorPos`) instead of sending "the mouse moved" events, so Magnifier
+   follows the PC's own mouse but not the phone. The script
+   [`contrib/windows/kdeconnect-lens-follow.ahk`](contrib/windows/kdeconnect-lens-follow.ahk)
+   fixes this by sending a real "moved to the same spot" event whenever the pointer moves.
+
+   a. Install **AutoHotkey v2** (free) from autohotkey.com.
+
+   b. Copy the script to the PC and double-click it. A green **H** appears in the taskbar
+      tray; right-click it and choose **Exit** to stop the script.
+
+   c. To start it with Windows, press **Win+R**, type `shell:startup`, press Enter, and put
+      a shortcut to the script in the folder that opens.
+
+5. **Test from the phone.** In Remote input, press **Z+**, move your finger on the
+   touchpad area (the lens should follow), use **Z-** to zoom out, and **Lens** to close it.
+
+Difference from Linux: on Windows the Lens button only closes the lens; **Z+** opens it.
 
 ### Installing this fork on your phone
 
