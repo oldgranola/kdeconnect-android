@@ -1,5 +1,11 @@
 # KDE Connect - Android app
 
+> **Note:** this branch (`browser-back-forward`) adds the Back, Forward, Esc and F11 buttons to
+> Remote input. A more fully featured version, which also has Zoom in, Zoom out and Lens buttons
+> for the PC's screen magnifier, plus setup instructions and a ready-to-install APK, is on the
+> [`remote-back-forward-zoom-lens`](https://github.com/oldgranola/kdeconnect-android/tree/remote-back-forward-zoom-lens)
+> branch.
+
 KDE Connect is a multi-platform app that allows your devices to communicate (eg: your phone and your computer).
 
 ## (Some) Features
