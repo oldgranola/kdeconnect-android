@@ -222,8 +222,9 @@ class MprisPlugin : Plugin() {
             context.getString(R.string.open_mpris_controls),
             R.drawable.mpris_plugin_action_24dp
         ) { parentActivity ->
-            val intent = Intent(parentActivity, MprisActivity::class.java)
-            intent.putExtra(MprisActivity.EXTRA_DEVICE_ID, device.deviceId)
+            val intent = Intent(parentActivity, MprisActivity::class.java).apply {
+                putExtra(MprisActivity.EXTRA_DEVICE_ID, device.deviceId)
+            }
             parentActivity.startActivity(intent)
         }
     )
@@ -326,7 +327,7 @@ class MprisPlugin : Plugin() {
                 if (newAlbumArtUrl.scheme in AlbumArtCache.ALLOWED_SCHEMES) {
                     playerStatus.albumArtUrl = newAlbumArtUrl.toString()
                 } else {
-                    Log.w("MprisControl", "Invalid album art URL: $newAlbumArtUrlString")
+                    Log.w(TAG, "Invalid album art URL: $newAlbumArtUrlString")
                     playerStatus.albumArtUrl = ""
                 }
 
@@ -411,7 +412,11 @@ class MprisPlugin : Plugin() {
                             .setTimeoutAfter(3000)
                             .setContentIntent(pendingIntent)
                             .setContentText(context.resources.getString(R.string.mpris_keepwatching) + " " + playerStatus.title)
-                        notificationManager.notify(CONTINUE_WATCHING_NOTIFICATION_ID, builder.build())
+                        try {
+                            notificationManager.notify(CONTINUE_WATCHING_NOTIFICATION_ID, builder.build())
+                        } catch (e: IllegalStateException) {
+                            Log.e(TAG, "Failed to post continue watching notification", e)
+                        }
                     }
                 } catch (e: MalformedURLException) {
                     e.printStackTrace()
@@ -438,7 +443,7 @@ class MprisPlugin : Plugin() {
             try {
                 callback()
             } catch(e: Exception) {
-                Log.e("MprisControl", "Exception", e)
+                Log.e(TAG, "Exception", e)
                 playerStatusUpdated.remove(key)
             }
         }
@@ -458,7 +463,7 @@ class MprisPlugin : Plugin() {
             try {
                 callback()
             } catch(e: Exception) {
-                Log.e("MprisControl", "Exception", e)
+                Log.e(TAG, "Exception", e)
                 playerListUpdated.remove(key)
             }
         }
@@ -533,6 +538,7 @@ class MprisPlugin : Plugin() {
     override val optionalPermissionExplanation: Int = R.string.mpris_notifications_explanation
 
     companion object {
+        private const val TAG = "MprisPlugin"
         private const val PACKET_TYPE_MPRIS = "kdeconnect.mpris"
         private const val PACKET_TYPE_MPRIS_REQUEST = "kdeconnect.mpris.request"
         private const val CONTINUE_WATCHING_NOTIFICATION_ID =
